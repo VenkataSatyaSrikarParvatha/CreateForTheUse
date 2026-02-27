@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PureGrid - Plans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">PureGrid</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/plans.html" class="active">Plans</a>
+        <a href="/support.html">Support</a>
+        <a href="/admin.html" id="admin-link" class="hidden">Admin</a>
+        <button id="logout-btn" class="btn ghost small">Logout</button>
+      </nav>
+    </header>
+    <main class="main-content">
+      <section class="grid grid-3" id="plans-container">
+      </section>
+      <section class="card card-wide">
+        <h3>Which plan fits me?</h3>
+        <p class="muted">
+          We look at your recent usage and solar profile to recommend a sensible starting plan.
+        </p>
+        <button id="plan-recommend-btn" class="btn secondary small">
+          Get my recommendation
+        </button>
+        <div id="plan-recommendation" class="muted" style="margin-top:1rem;"></div>
+        <hr style="border:none;border-top:1px solid #1f2937;margin:1.25rem 0;" />
+        <h3>Ask about plans</h3>
+        <p class="muted">
+          Not sure which plan is right for you? Ask PureGrid AI using your own words.
+        </p>
+        <form id="plan-ask-form" class="form">
+          <textarea id="plan-ask-question" rows="3" placeholder="Example: I work from home with AC on in the afternoon. Which plan suits me?"></textarea>
+          <button type="submit" class="btn primary small">Ask about plans</button>
+        </form>
+        <div id="plan-ask-answer" class="muted" style="margin-top:0.5rem;"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>Recommendations use only your visible historical usage and static plan rules.</span>
+    </footer>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
+

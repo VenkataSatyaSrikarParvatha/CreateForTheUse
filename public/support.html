@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PureGrid - Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">PureGrid</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/plans.html">Plans</a>
+        <a href="/support.html" class="active">Support</a>
+        <a href="/admin.html" id="admin-link" class="hidden">Admin</a>
+        <button id="logout-btn" class="btn ghost small">Logout</button>
+      </nav>
+    </header>
+    <main class="main-content">
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>Open a support ticket</h3>
+          <p class="muted">
+            Describe your concern. Our support copilot will prepare a summary for the agent.
+          </p>
+          <form id="ticket-form" class="form">
+            <label>
+              Issue
+              <textarea id="ticket-issue" rows="5" placeholder="e.g. My latest bill looks unusually high..."></textarea>
+            </label>
+            <button type="submit" class="btn primary small">Create ticket</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your tickets & AI summaries</h3>
+          <div id="tickets-list" class="ticket-list"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>AI summaries are starting points; agents can review and override at any time.</span>
+    </footer>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PureGrid - Admin Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">PureGrid</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/plans.html">Plans</a>
+        <a href="/support.html">Support</a>
+        <a href="/admin.html" class="active">Admin</a>
+        <button id="logout-btn" class="btn ghost small">Logout</button>
+      </nav>
+    </header>
+    <main class="main-content">
+      <section class="grid grid-4">
+        <div class="card metric-card">
+          <h3>Total users</h3>
+          <p class="metric-value" id="admin-total-users">–</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Total revenue</h3>
+          <p class="metric-value" id="admin-total-revenue">₹–</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Open tickets</h3>
+          <p class="metric-value" id="admin-open-tickets">–</p>
+        </div>
+        <div class="card metric-card">
+          <h3>Green users</h3>
+          <p class="metric-value" id="admin-green-users">–</p>
+        </div>
+      </section>
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>Users by plan</h3>
+          <canvas id="plansChart" height="140"></canvas>
+        </div>
+        <div class="card">
+          <h3>AI business insights</h3>
+          <p class="muted">Narrative summary generated from live metrics. Use as a starting point for leadership reviews.</p>
+          <div id="admin-ai-summary" class="muted" style="margin-bottom:0.5rem;"></div>
+          <ul id="admin-ai-recommendations"></ul>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Support tickets</h3>
+        <p class="muted">Latest tickets across all customers. Use the customer view for full AI summaries.</p>
+        <div id="tickets-list" class="ticket-list"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>Admin view for business and operational metrics. Data is synthetic.</span>
+    </footer>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
+

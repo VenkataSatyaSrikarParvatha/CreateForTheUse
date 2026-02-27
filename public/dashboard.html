@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PureGrid - Customer Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">PureGrid</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/dashboard.html" class="active">Dashboard</a>
+        <a href="/plans.html">Plans</a>
+        <a href="/support.html">Support</a>
+        <a href="/admin.html" id="admin-link" class="hidden">Admin</a>
+        <button id="logout-btn" class="btn ghost small">Logout</button>
+      </nav>
+    </header>
+    <main class="main-content">
+      <section class="grid grid-3">
+        <div class="card">
+          <h2 id="welcome-title">Dashboard</h2>
+          <p class="muted" id="plan-label"></p>
+          <p class="badge" id="efficiency-badge"></p>
+        </div>
+        <div class="card metric-card">
+          <h3>Current bill</h3>
+          <p class="metric-value" id="current-bill">₹–</p>
+          <p class="muted" id="current-month-label"></p>
+        </div>
+        <div class="card metric-card">
+          <h3>Projected bill</h3>
+          <p class="metric-value" id="projected-bill">₹–</p>
+          <p class="muted" id="projected-note"></p>
+        </div>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>Usage vs Bill</h3>
+          <canvas id="usageChart" height="120"></canvas>
+        </div>
+        <div class="card">
+          <h3>Budget & Anomalies</h3>
+          <p id="budget-status" class="muted"></p>
+          <p id="anomaly-status" class="muted"></p>
+          <h4 style="margin-top:1rem;">Sustainability impact</h4>
+          <p id="sustainability-status" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>AI bill explanation</h3>
+          <p class="muted">
+            Generated from your usage and plan rules. This is advisory and not a legal bill.
+          </p>
+          <div id="ai-messages"></div>
+          <button id="refresh-explanation" class="btn secondary small">
+            Refresh explanation
+          </button>
+        </div>
+        <div class="card">
+          <h3>Plan comparison simulator</h3>
+          <p class="muted">Estimate what your last bill would look like on each plan.</p>
+          <button id="run-simulation" class="btn secondary small">Run simulation on latest month</button>
+          <div id="simulation-results"></div>
+        </div>
+      </section>
+      <section class="grid grid-2">
+        <div class="card">
+          <h3>Personalized savings coach</h3>
+          <p class="muted">
+            AI looks at your recent pattern and suggests a few practical changes you can try this month.
+          </p>
+          <p id="savings-summary" class="muted"></p>
+          <ul id="savings-quickwins"></ul>
+          <button id="refresh-savings" class="btn secondary small">
+            Refresh savings tips
+          </button>
+        </div>
+        <div class="card">
+          <h3>Ask PureGrid AI</h3>
+          <p class="muted">
+            Ask a question about your bill, plan, or how to save. Answers are explanatory and not financial advice.
+          </p>
+          <form id="ai-ask-form" class="form">
+            <textarea id="ai-question" rows="3" placeholder="Example: Why did my bill go up compared to last month?"></textarea>
+            <button type="submit" class="btn primary small">Ask</button>
+          </form>
+          <div id="ai-answer" class="muted" style="margin-top:0.5rem;"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>PureGrid demo &mdash; all data is synthetic and for illustration only.</span>
+    </footer>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
+
